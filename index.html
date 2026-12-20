@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YŌKAI VEIL — avant-garde clothing</title>
+<meta name="description" content="YŌKAI VEIL — avant-garde clothing label. Armor from behind the veil.">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" type="image/png" href="assets/logo-sym.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+<!-- ───────── INTRO VIDEO ───────── -->
+<div id="intro" aria-hidden="true">
+  <video id="introVideo" src="assets/intro.mp4" playsinline preload="auto"></video>
+  <button id="skip" type="button">SKIP [ → ]</button>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+
+<!-- ───────── NAV ───────── -->
+<header class="nav">
+  <a class="brand" href="index.html"><img class="brand-sym" src="assets/logo-sym.png" alt="">YŌKAI VEIL</a>
+  <nav class="menu" id="menu">
+    <a href="shop.html"><span>SHOP</span></a>
+    <a href="archive.html"><span>ARCHIVE</span></a>
+    <a href="info.html"><span>INFO</span></a>
+  </nav>
+  <div class="navr">
+    <a href="#cart" class="cart">CART(0)</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu"><b>MENU</b><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ───────── 01 HERO ───────── -->
+<section id="hero" class="hero">
+  <div class="stick" id="heroStick">
+    <img class="h-sym" id="hSym" src="assets/logo-sym.png" alt="">
+    <img class="h-word" id="hWord" src="assets/logo-word.png" alt="YŌKAI VEIL">
+    <p class="h-tag" id="hTag">ARMOR FOR THE ONES WHO LIVE BEHIND THE VEIL.</p>
+
+    <div class="cap tl">[ 妖怪 ]<br>AVANT-GARDE<br>CLOTHING LABEL</div>
+    <div class="cap tr">DROP 01<br>2026 / ARCHIVE</div>
+    <a class="btn cap-btn" href="#about" data-scroll>ENTER THE ARCHIVE</a>
+    <div class="cap br"><span class="scrollhint">SCROLL</span></div>
+  </div>
+</section>
+
+<!-- ───────── 02 ABOUT / MANIFESTO ───────── -->
+<section id="about" class="about">
+  <div class="stick">
+    <div class="lab l">[ 01 / ABOUT ]</div>
+    <div class="lab r">AVANT-GARDE<br>HANDMADE<br>LIMITED<br>NO SEASON</div>
+    <p class="manifesto" id="manifesto">yōkai veil is a clothing label for whatever lives between the seen and the unseen. we cut, wash, tear and lace oversized silhouettes until they stop being clothes and start being creatures. every piece is made in the dark, in small numbers, and never repeats.</p>
+    <p class="sub rv">THIS SITE IS THE ARCHIVE. SCROLL — EVERY PIECE IS SCANNED DETAIL BY DETAIL.</p>
+  </div>
+</section>
+
+<!-- ───────── LOOKS — model photos strip ───────── -->
+<section class="models" id="models">
+  <div class="models-h"><span>[ LOOKS / ON MODEL ]</span><span>DROP 01 — 2026</span></div>
+  <div class="mq"><div class="mq-in" id="mqIn">
+    <div class="mq-set">
+      <figure class="model" style="aspect-ratio:733/1100"><img src="assets/models/model-01.jpg" alt="" loading="lazy"><figcaption>LOOK 01</figcaption></figure>
+      <figure class="model" style="aspect-ratio:663/1100"><img src="assets/models/model-02.jpg" alt="" loading="lazy"><figcaption>LOOK 02</figcaption></figure>
+      <figure class="model" style="aspect-ratio:733/1100"><img src="assets/models/model-03.jpg" alt="" loading="lazy"><figcaption>LOOK 03</figcaption></figure>
+      <figure class="model" style="aspect-ratio:733/1100"><img src="assets/models/model-04.jpg" alt="" loading="lazy"><figcaption>LOOK 04</figcaption></figure>
+      <figure class="model" style="aspect-ratio:736/981"><img src="assets/models/model-05.jpg" alt="" loading="lazy"><figcaption>LOOK 05</figcaption></figure>
+      <figure class="model" style="aspect-ratio:887/1100"><img src="assets/models/model-06.jpg" alt="" loading="lazy"><figcaption>LOOK 06</figcaption></figure>
+      <figure class="model" style="aspect-ratio:619/1100"><img src="assets/models/model-07.jpg" alt="" loading="lazy"><figcaption>LOOK 07</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- ───────── 03 DROP — the veil tears open, camera scans each piece ───────── -->
+<section id="drop" class="drop">
+  <div class="stick stage" id="stage">
+    <div class="spot"></div>
+    <div class="bgword"><span class="bw on" data-i="0">KAGE</span><span class="bw" data-i="1">YAMI</span></div>
+
+    <div class="cam" id="cam">
+      <img class="pc on" data-i="0" src="assets/jacket.webp" alt="KAGE jacket — washed black denim and nylon">
+      <img class="pc" data-i="1" src="assets/jeans.webp" alt="YAMI flares — acid-washed black denim">
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="ret" id="ret"><i></i><i></i><i></i><i></i><em id="retTxt">X .00 / Y .00</em></div>
+    <div class="stage-top"><span>[ 02 / DROP 01 ]</span><span id="cnt">01 / 02</span></div>
+
+    <!-- text cards: [0] name card, [1..3] detail cards -->
+    <div class="cards" data-i="0">
+      <div class="card n"><small>No.01 / OUTERWEAR</small><h3>KAGE <em>影</em><br>JACKET</h3>
+        <p>Washed black denim-and-nylon hybrid. Cropped, balloon sleeves, panels that unzip, pockets that open into the dark.</p>
+        <a class="btn sm" href="shop.html">VIEW PIECE</a></div>
+      <div class="card"><small>DETAIL 01 / 03</small><h4>DETACHABLE<br>SLEEVE PANELS</h4><p>Shoulder and sleeve panels built to come apart: one jacket, two silhouettes.</p></div>
+      <div class="card"><small>DETAIL 02 / 03</small><h4>ZIP CARGO<br>POCKETS</h4><p>Zip-gusset pockets across the chest and down the sleeves.</p></div>
+      <div class="card"><small>DETAIL 03 / 03</small><h4>EYELET + RING<br>HARDWARE</h4><p>Metal eyelets and rings at the hem, elastic rib underneath.</p></div>
+    </div>
+    <div class="cards" data-i="1">
+      <div class="card n"><small>No.02 / BOTTOMS</small><h3>YAMI <em>闇</em><br>FLARES</h3>
+        <p>Acid-washed black denim cut wide, loaded with zip cargo pockets. The hem is left to fray on purpose.</p>
+        <a class="btn sm" href="shop.html">VIEW PIECE</a></div>
+      <div class="card"><small>DETAIL 01 / 03</small><h4>ZIP CARGO<br>POCKETS</h4><p>Layered zip pockets running down both thighs.</p></div>
+      <div class="card"><small>DETAIL 02 / 03</small><h4>KNEE STRAP<br>PANELS</h4><p>Straps and stitched panels wrapped around the knee.</p></div>
+      <div class="card"><small>DETAIL 03 / 03</small><h4>HAND-FRAYED<br>HEM</h4><p>Raw, deliberately frayed edge under a wide flare.</p></div>
+    </div>
+
+    <div class="veil" id="veil"></div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</section>
+
+<!-- ───────── 04 ARCHIVE — tilted gallery ───────── -->
+<section id="archive" class="arch">
+  <div class="stick">
+    <div class="arch-title"><small>[ 03 / ARCHIVE ]</small><h2>DROP 01:<br>ENTER THE<br>ARCHIVE</h2><a class="btn" href="archive.html">VIEW FULL ARCHIVE</a></div>
+    <div class="persp">
+      <div class="track" id="track">
+        <figure class="plate" data-d=".10"><img src="assets/look1.webp" alt=""><figcaption>PLATE 01 — FUR / LEATHER / DENIM</figcaption></figure>
+        <figure class="plate" data-d="-.08"><img src="assets/look2.webp" alt=""><figcaption>PLATE 02 — CHAINS / STUDS / LACE</figcaption></figure>
+        <figure class="plate" data-d=".14"><img src="assets/look3.webp" alt=""><figcaption>PLATE 03 — FACE / HOOD / BOOT</figcaption></figure>
+        <figure class="plate" data-d="-.12"><img src="assets/look4.webp" alt=""><figcaption>PLATE 04 — CLAW / STRAP / HAND-PAINT</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 05 OUTRO ───────── -->
+<section id="index" class="index">
+  <div class="rows">
+    <a class="row rv" href="shop.html"><i>01</i><b>SHOP</b><span>Drops and single pieces</span></a>
+    <a class="row rv" href="archive.html"><i>02</i><b>ARCHIVE</b><span>Lookbooks, plates, past work</span></a>
+    <a class="row rv" href="info.html"><i>03</i><b>INFO</b><span>Delivery, returns, reviews, FAQ</span></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="foot">
+  <div class="f-cta">
+    <small>[ 04 / ENTER ]</small>
+    <h2>WEAR THE<br>VEIL.</h2>
+    <a class="btn" href="shop.html">ENTER THE SHOP</a>
+  </div>
+  <div class="f-in">
+    <div>YŌKAI VEIL<br><span>© 2026 — ALL PIECES MADE BEHIND THE VEIL</span></div>
+    <div class="f-links"><span class="f-l">WRITE US →</span><a class="sbtn" data-soc="tg" href="https://t.me/">TELEGRAM</a><a class="sbtn" data-soc="ig" href="https://instagram.com/">INSTAGRAM</a><a class="sbtn" data-soc="wa" href="https://wa.me/">WHATSAPP</a><a class="sbtn" data-soc="vk" href="https://vk.com/">VK</a></div>
+    <a class="up" href="#" data-top>BACK TO TOP ↑</a>
+  </div>
+  <canvas class="f-word" id="fWord" role="img" aria-label="YŌKAI VEIL"></canvas>
+</footer>
+
+<script src="js/links.js"></script>
+<script src="js/main.js"></script>
+<script src="js/tar.js"></script>
+<script src="js/cart.js"></script>
+
+<script src="js/glitch.js"></script>
+</body>
+</html>

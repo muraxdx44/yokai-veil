@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INFO — YŌKAI VEIL</title>
+<meta name="description" content="YŌKAI VEIL — delivery, returns, payment, reviews and FAQ.">
+<link rel="icon" type="image/png" href="assets/logo-sym.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/light.css">
+<link rel="stylesheet" href="css/info.css">
+</head>
+<body class="light ready">
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="index.html"><img class="brand-sym" src="assets/logo-sym.png" alt="">YŌKAI VEIL</a>
+  <nav class="menu" id="menu">
+    <a href="shop.html"><span>SHOP</span></a>
+    <a href="archive.html"><span>ARCHIVE</span></a>
+    <a href="info.html" class="on"><span>INFO</span></a>
+  </nav>
+  <div class="navr">
+    <a href="#cart" class="cart">CART(0)</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu"><b>MENU</b><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="in-hero">
+    <img class="in-sym" src="assets/logo-sym.png" alt="">
+    <div class="in-top"><small>[ 03 / INFO ]</small><small>EVERYTHING BEFORE YOU BUY</small></div>
+    <h1 class="in-title"><span>INFO</span></h1>
+    <p class="in-sub">Delivery, returns, payment, what people say and answers to the usual questions. Sizes, materials and care are on every piece in the shop — tap a card.</p>
+  </section>
+
+  <div class="sp-bar in-bar"><div class="sp-chips" id="inChips">
+    <button class="chip on" type="button" data-t="delivery"><span>DELIVERY</span></button>
+    <button class="chip" type="button" data-t="returns"><span>RETURNS</span></button>
+    <button class="chip" type="button" data-t="reviews"><span>REVIEWS</span></button>
+    <button class="chip" type="button" data-t="faq"><span>FAQ</span></button>
+  </div></div>
+
+  <!-- All terms below are SAMPLE text — edit them to match your real conditions. -->
+  <section class="in-sec" id="delivery">
+    <h2><span class="no">01</span>DELIVERY</h2>
+    <div class="in-cards">
+      <article><b>01</b><h3>PRE-ORDER → PACKED</h3><p>Pieces are made in small runs. In-stock items ship in 1–2 working days, drops in up to 14 days.</p></article>
+      <article><b>02</b><h3>RUSSIA</h3><p>CDEK and Russian Post to a pick-up point or to the door. 3–7 days, from 350 ₽. Free from 15 000 ₽.</p></article>
+      <article><b>03</b><h3>WORLDWIDE</h3><p>Tracked international shipping, 7–21 days. Price is calculated at checkout by country and weight.</p></article>
+      <article><b>04</b><h3>TRACKING</h3><p>You get a track number in your messenger as soon as the parcel leaves the studio.</p></article>
+    </div>
+  </section>
+
+  <section class="in-sec" id="returns">
+    <h2><span class="no">02</span>RETURNS &amp; PAYMENT</h2>
+    <div class="in-split">
+      <div><h3>RETURNS — 14 DAYS</h3><ul>
+        <li>Unworn, unwashed, with tags.</li><li>Write to us in a messenger with your order number.</li>
+        <li>Size exchange is free, we pay the way back once.</li><li>Money returns within 5 working days after we get the parcel.</li>
+        <li>Accessories and underwear are not returnable.</li></ul></div>
+      <div><h3>PAYMENT</h3><ul>
+        <li>Bank card (Visa / Mastercard / Mir).</li><li>SBP — fast payment by QR.</li>
+        <li>Instalments on orders from 10 000 ₽.</li><li>Prepayment is required for pre-orders.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="in-sec in-dark" id="reviews">
+    <h2><span class="no">03</span>REVIEWS</h2>
+    <div class="rv-wrap"><div class="rv-track" id="rvTrack"></div></div>
+    <div class="rv-nav"><button id="rvP" type="button" aria-label="Previous">←</button><span id="rvC">01 / 06</span><button id="rvN" type="button" aria-label="Next">→</button></div>
+  </section>
+
+  <section class="in-sec" id="faq">
+    <h2><span class="no">04</span>FAQ</h2>
+    <div class="faq" id="faqList"></div>
+    <p class="in-end">Not here? Write to us — buttons at the bottom of the page.</p>
+  </section>
+</main>
+
+<footer class="foot sp-foot" id="foot">
+  <div class="f-cta">
+    <small>[ QUESTIONS? ]</small>
+    <h2>WRITE<br>TO US.</h2>
+    <a class="btn" href="shop.html">BACK TO SHOP</a>
+  </div>
+  <div class="f-in">
+    <div>YŌKAI VEIL<br><span>© 2026 — ALL PIECES MADE BEHIND THE VEIL</span></div>
+    <div class="f-links"><span class="f-l">WRITE US →</span><a class="sbtn" data-soc="tg" href="https://t.me/">TELEGRAM</a><a class="sbtn" data-soc="ig" href="https://instagram.com/">INSTAGRAM</a><a class="sbtn" data-soc="wa" href="https://wa.me/">WHATSAPP</a><a class="sbtn" data-soc="vk" href="https://vk.com/">VK</a></div>
+    <a class="up" href="#" data-top>BACK TO TOP ↑</a>
+  </div>
+  <canvas class="f-word" id="fWord" role="img" aria-label="YŌKAI VEIL"></canvas>
+</footer>
+
+<script src="js/links.js"></script>
+<script src="js/main.js"></script>
+<script src="js/tar.js"></script>
+<script src="js/cart.js"></script>
+
+<script src="js/info.js"></script>
+<script src="js/glitch.js"></script>
+</body>
+</html>

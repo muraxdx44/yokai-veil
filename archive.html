@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARCHIVE — YŌKAI VEIL</title>
+<meta name="description" content="YŌKAI VEIL archive — every piece we have released and no longer sell.">
+<link rel="icon" type="image/png" href="assets/logo-sym.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/light.css">
+<link rel="stylesheet" href="css/archive.css">
+</head>
+<body class="light ready">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="tar" filterUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="520" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.7" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -7.4" result="goo"/>
+      <feGaussianBlur in="goo" stdDeviation="1.5" result="bump"/>
+      <feSpecularLighting in="bump" surfaceScale="5" specularConstant="1" specularExponent="20" lighting-color="#ffffff" result="spec">
+        <fePointLight x="-30" y="-70" z="150"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="goo" operator="in" result="shine"/>
+      <feMerge><feMergeNode in="goo"/><feMergeNode in="shine"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="index.html"><img class="brand-sym" src="assets/logo-sym.png" alt="">YŌKAI VEIL</a>
+  <nav class="menu" id="menu">
+    <a href="shop.html"><span>SHOP</span></a>
+    <a href="archive.html" class="on"><span>ARCHIVE</span></a>
+    <a href="info.html"><span>INFO</span></a>
+  </nav>
+  <div class="navr">
+    <a href="#cart" class="cart">CART(0)</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu"><b>MENU</b><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="ar-hero">
+    <img class="sp-sym" src="assets/logo-sym.png" alt="">
+    <div class="sp-top"><small>[ 02 / ARCHIVE ]</small><small>2023 — 2026</small></div>
+    <h1 class="ar-title"><span>ARCHIVE</span></h1>
+    <p class="ar-type" id="type" aria-live="off"></p>
+    <div class="ar-stats">
+      <div><b data-n="0" id="stC">0</b><small>COLLECTIONS</small></div>
+      <div><b data-n="0" id="stP">0</b><small>PIECES</small></div>
+      <div><b data-n="0" id="stY">0</b><small>YEARS</small></div>
+      <div><b>0</b><small>IN STOCK</small></div>
+    </div>
+  </section>
+
+  <section class="ar-index" id="index" aria-label="Collections">
+    <div class="ar-idx-h"><small>[ INDEX ]</small><small>HOVER · CLICK TO OPEN</small></div>
+    <ol id="idxList"></ol>
+    <div class="ar-peek" id="peek" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <div class="sp-bar ar-bar" id="arBar">
+    <div class="sp-gmini"><span class="ar-lbl">YEAR</span></div>
+    <div class="sp-chips" id="yearChips"></div>
+  </div>
+
+  <div id="cols"></div>
+</main>
+
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Piece viewer">
+  <button class="lb-x" id="lbX" type="button" aria-label="Close">CLOSE ✕</button>
+  <button class="lb-p" id="lbP" type="button" aria-label="Previous">←</button>
+  <button class="lb-n" id="lbN" type="button" aria-label="Next">→</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<footer class="foot sp-foot" id="foot">
+  <div class="f-cta">
+    <small>[ END OF FILE ]</small>
+    <h2>GONE.<br>NOT FORGOTTEN.</h2>
+    <a class="btn" href="shop.html">SEE WHAT IS LIVE</a>
+  </div>
+  <div class="f-in">
+    <div>YŌKAI VEIL<br><span>© 2026 — ALL PIECES MADE BEHIND THE VEIL</span></div>
+    <div class="f-links"><span class="f-l">WRITE US →</span><a class="sbtn" data-soc="tg" href="https://t.me/">TELEGRAM</a><a class="sbtn" data-soc="ig" href="https://instagram.com/">INSTAGRAM</a><a class="sbtn" data-soc="wa" href="https://wa.me/">WHATSAPP</a><a class="sbtn" data-soc="vk" href="https://vk.com/">VK</a></div>
+    <a class="up" href="#" data-top>BACK TO TOP ↑</a>
+  </div>
+  <canvas class="f-word" id="fWord" role="img" aria-label="YŌKAI VEIL"></canvas>
+</footer>
+
+<script src="js/links.js"></script>
+<script src="js/main.js"></script>
+<script src="js/tar.js"></script>
+<script src="js/cart.js"></script>
+
+<script src="js/archive-data.js"></script>
+<script src="js/archive.js"></script>
+<script src="js/glitch.js"></script>
+</body>
+</html>

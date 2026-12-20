@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHOP — YŌKAI VEIL</title>
+<meta name="description" content="YŌKAI VEIL shop — avant-garde clothing for men and women.">
+<link rel="icon" type="image/png" href="assets/logo-sym.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/light.css">
+<link rel="stylesheet" href="css/shop.css">
+</head>
+<body class="light ready">
+
+<!-- shared "wet tar" filter used by the product frames: melts shapes together + adds a glossy shine -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="tar" filterUnits="userSpaceOnUse" x="-60" y="-60" width="420" height="520" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.7" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -7.4" result="goo"/>
+      <feGaussianBlur in="goo" stdDeviation="1.5" result="bump"/>
+      <feSpecularLighting in="bump" surfaceScale="5" specularConstant="1" specularExponent="20" lighting-color="#ffffff" result="spec">
+        <fePointLight x="-30" y="-70" z="150"/>
+      </feSpecularLighting>
+      <feComposite in="spec" in2="goo" operator="in" result="shine"/>
+      <feMerge><feMergeNode in="goo"/><feMergeNode in="shine"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+
+<!-- ───────── NAV ───────── -->
+<header class="nav">
+  <a class="brand" href="index.html"><img class="brand-sym" src="assets/logo-sym.png" alt="">YŌKAI VEIL</a>
+  <nav class="menu" id="menu">
+    <a href="shop.html" class="on"><span>SHOP</span></a>
+    <a href="archive.html"><span>ARCHIVE</span></a>
+    <a href="info.html"><span>INFO</span></a>
+  </nav>
+  <div class="navr">
+    <a href="#cart" class="cart">CART(0)</a>
+    <button class="burger" id="burger" type="button" aria-label="Menu"><b>MENU</b><span><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ───────── TITLE ───────── -->
+  <section class="sp-hero">
+    <img class="sp-sym" src="assets/logo-sym.png" alt="">
+    <div class="sp-top"><small>[ 01 / SHOP ]</small><small>DROP 01 — 2026</small></div>
+    <h1 class="sp-title"><span>SHOP</span></h1>
+    <div class="sp-gbig" role="tablist" aria-label="Section">
+      <button type="button" data-g="men" role="tab">MEN</button><i>/</i><button type="button" data-g="women" role="tab">WOMEN</button>
+    </div>
+    <p class="sp-sub">Pick a section, then a category. Every piece is made in small numbers behind the veil — tap a card for sizes, materials and care.</p>
+  </section>
+
+  <!-- ───────── STICKY CATEGORY BAR ───────── -->
+  <div class="sp-bar" id="spBar">
+    <div class="sp-gmini"><button type="button" data-g="men">MEN</button><i>/</i><button type="button" data-g="women">WOMEN</button></div>
+    <div class="sp-chips" id="chips"></div>
+  </div>
+
+  <!-- ───────── GRID ───────── -->
+  <section class="sp-wrap" id="gridWrap">
+    <div class="sp-head"><h2 id="gTitle">MEN — PANTS</h2><span id="gCount">04 PIECES</span></div>
+    <div class="sp-grid" id="grid"></div>
+    <a class="sp-next" id="next" href="#"><span>NEXT</span><b id="nextTxt">HOODIES</b><i>→</i></a>
+  </section>
+</main>
+
+<!-- ───────── FOOTER with the flickering wordmark ───────── -->
+<footer class="foot sp-foot" id="foot">
+  <div class="f-cta">
+    <small>[ END OF LIST ]</small>
+    <h2>BEHIND<br>THE VEIL.</h2>
+    <a class="btn" href="archive.html">ENTER THE ARCHIVE</a>
+  </div>
+  <div class="f-in">
+    <div>YŌKAI VEIL<br><span>© 2026 — ALL PIECES MADE BEHIND THE VEIL</span></div>
+    <div class="f-links"><span class="f-l">WRITE US →</span><a class="sbtn" data-soc="tg" href="https://t.me/">TELEGRAM</a><a class="sbtn" data-soc="ig" href="https://instagram.com/">INSTAGRAM</a><a class="sbtn" data-soc="wa" href="https://wa.me/">WHATSAPP</a><a class="sbtn" data-soc="vk" href="https://vk.com/">VK</a></div>
+    <a class="up" href="#" data-top>BACK TO TOP ↑</a>
+  </div>
+  <canvas class="f-word" id="fWord" role="img" aria-label="YŌKAI VEIL"></canvas>
+</footer>
+
+<div class="md" id="md" aria-hidden="true" role="dialog" aria-label="Product details">
+  <button class="md-x" id="mdX" type="button">CLOSE ✕</button>
+  <button class="md-pn md-p" id="mdP" type="button" aria-label="Previous piece">←</button>
+  <button class="md-pn md-n" id="mdN" type="button" aria-label="Next piece">→</button>
+  <div class="md-box"><div class="md-pic" id="mdFrame"></div><div class="md-side" id="mdSide"></div></div>
+</div>
+
+<script src="js/links.js"></script>
+<script src="js/main.js"></script>
+<script src="js/tar.js"></script>
+<script src="js/cart.js"></script>
+
+<script src="js/products.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/glitch.js"></script>
+</body>
+</html>

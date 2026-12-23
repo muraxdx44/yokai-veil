@@ -1,0 +1,16 @@
+/* YŌKAI VEIL — 404 */
+.nf{min-height:100vh;padding:calc(var(--pad)*5) var(--pad) clamp(40px,8vh,90px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.nf-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#555}
+.nf-n{position:relative;font-size:clamp(130px,38vw,640px);line-height:.74;letter-spacing:-.08em;font-weight:800;margin:clamp(10px,2vw,30px) 0 clamp(18px,3vw,40px) -.03em;user-select:none}
+.nf-n::before,.nf-n::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden;opacity:.9}
+.nf-n::before{color:#000;clip-path:inset(0 0 62% 0);animation:nf1 3.2s steps(1) infinite}
+.nf-n::after{color:#000;clip-path:inset(58% 0 0 0);animation:nf2 2.6s steps(1) infinite}
+@keyframes nf1{0%,86%,100%{transform:none}88%{transform:translateX(-3%) scaleY(.7)}92%{transform:translateX(2%)}95%{transform:translateX(-1%) scaleY(1.1)}}
+@keyframes nf2{0%,70%,100%{transform:none}72%{transform:translateX(4%)}76%{transform:translateX(-2%) scaleY(.8)}80%{transform:none}}
+.nf h2{font-size:clamp(28px,5.4vw,84px);line-height:.92;letter-spacing:-.05em;font-weight:800}
+.nf p{max-width:44ch;margin-top:18px;font:11.5px/1.7 var(--mono);letter-spacing:.04em;color:#333}
+.nf-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.nf .btn.alt{background:transparent;color:#000;box-shadow:inset 0 0 0 1px #000}
+.nf .btn.alt:hover{background:#000;color:#fff}
+.sp-foot{min-height:70vh;color:#ededed}.sp-foot .f-cta h2{font-size:clamp(56px,11vw,190px)}
+@media (prefers-reduced-motion:reduce){.nf-n::before,.nf-n::after{animation:none}}

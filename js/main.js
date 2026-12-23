@@ -90,7 +90,7 @@
   const foot = $('#foot');
 
   // manifesto → words
-  manifesto.innerHTML = manifesto.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+  manifesto.innerHTML = (window.YVT||(x=>x))(manifesto.textContent.trim().replace(/\s+/g,' ')).split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
   const words = $$('.w', manifesto);
 
   // models strip → clone set so the loop is seamless

@@ -4,6 +4,15 @@
   'use strict';
   const KEY = 'yv_cart_v2', CUR = window.CURRENCY || '₽';
   const DISCOUNT_FROM = 5, DISCOUNT = 0.15, MAX_QTY = 9;
+  /* PROMO CODES (SAMPLE — edit freely).  type: 'percent' | 'fixed' (₽), min: minimum order sum.
+     STACK=false → promo code and the 5+ items discount do NOT combine, the bigger one applies. */
+  const PROMOS = {
+    YOKAI10: { type: 'percent', value: 10 },
+    FIRST500: { type: 'fixed', value: 500, min: 5000 }
+  };
+  const STACK = false;
+  let promoCode = ''; try { promoCode = localStorage.getItem('yv_promo') || ''; } catch (e) {}
+  let promoMsg = '';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -19,8 +28,16 @@
   function calc() {
     const units = items.reduce((s, i) => s + i.qty, 0);
     const sub = items.reduce((s, i) => s + i.qty * i.price, 0);
-    const off = units >= DISCOUNT_FROM ? Math.round(sub * DISCOUNT) : 0;
-    return { units, sub, off, total: sub - off };
+    const bulk = units >= DISCOUNT_FROM ? Math.round(sub * DISCOUNT) : 0;
+    const pr = PROMOS[promoCode]; let promo = 0, tooLow = false;
+    if (pr && sub) {
+      if (pr.min && sub < pr.min) tooLow = true;
+      else promo = pr.type === 'percent' ? Math.round(sub * pr.value / 100) : Math.min(pr.value, sub);
+    }
+    let off, kind = '';
+    if (STACK) { off = Math.min(sub, bulk + promo); kind = 'both'; }
+    else if (promo > bulk) { off = promo; kind = 'promo'; } else if (bulk) { off = bulk; kind = 'bulk'; } else off = 0;
+    return { units, sub, bulk, promo, tooLow, off, kind, total: sub - off };
   }
 
   /* ── DOM ── */
@@ -43,7 +60,7 @@
 
   /* ── render ── */
   function render() {
-    const { units, sub, off, total } = calc();
+    const { units, sub, off, total, kind, bulk, promo: promoOff, tooLow } = calc();
     $$('.cart').forEach(c => { c.textContent = `CART(${units})`; });
     $('.cfab-n', fab).textContent = pad2(units);
     $('.cfab-s', fab).textContent = units ? fmt(total) : '';
@@ -67,13 +84,18 @@
       </article>`).join('');
     }
 
+    const pr = PROMOS[promoCode];
     $('#cdFoot').innerHTML = !items.length ? '' : `
+      <form class="promo" id="cdPromoForm" autocomplete="off">${pr ? `<div class="promo-on"><span>PROMO <b>${esc(promoCode)}</b>${tooLow ? ' — MIN. ORDER ' + fmt(pr.min) : !STACK && promoOff && bulk > promoOff ? ' — 15% IS BETTER, APPLIED' : ''}</span><button type="button" id="cdPromoX">REMOVE ✕</button></div>`
+        : `<input id="cdCode" type="text" placeholder="PROMO CODE" aria-label="Promo code" autocapitalize="characters" spellcheck="false"><button type="submit">APPLY</button>`}</form>
+      <div class="promo-msg" id="cdPromoMsg" role="status">${esc(promoMsg)}</div>
       <dl><div><dt>SUBTOTAL</dt><dd>${fmt(sub)}</dd></div>
-      ${off ? `<div class="disc"><dt>DISCOUNT −15%</dt><dd>−${fmt(off)}</dd></div>` : ''}
+      ${(kind === 'bulk' || kind === 'both') && bulk ? `<div class="disc"><dt>DISCOUNT −15% (5+ ITEMS)</dt><dd>−${fmt(bulk)}</dd></div>` : ''}
+      ${(kind === 'promo' || kind === 'both') && promoOff ? `<div class="disc"><dt>PROMO ${esc(promoCode)}</dt><dd>−${fmt(promoOff)}</dd></div>` : ''}
       <div class="tot"><dt>TOTAL</dt><dd>${fmt(total)}</dd></div></dl>
-      <button type="button" class="cbtn full" id="cdOrder">ORDER IN TELEGRAM →</button>
-      <div class="cdr-sub"><button type="button" id="cdWa">OR WHATSAPP</button><button type="button" id="cdClear">CLEAR CART</button></div>
-      <p class="cdr-note">The order text is copied for you — paste it into the chat. Delivery &amp; payment are agreed there.</p>`;
+      <button type="button" class="cbtn full" id="cdCheckout">CHECKOUT →</button>
+      <div class="cdr-sub"><button type="button" id="cdOrder">OR ORDER IN TELEGRAM</button><button type="button" id="cdClear">CLEAR CART</button></div>
+      <p class="cdr-note">Next step: your contacts and a CDEK pick-up point. You get an order number right after sending.</p>`;
   }
 
   /* ── actions ── */
@@ -96,10 +118,11 @@
     if (el) { el.classList.add('out'); setTimeout(done, 330); } else done();
   }
   function orderText() {
-    const { units, sub, off, total } = calc();
-    return ['YŌKAI VEIL — ORDER', '',
-      ...items.map((i, n) => `${n + 1}. ${i.name} — size ${i.size} × ${i.qty} = ${fmt(i.price * i.qty)}`), '',
-      `Items: ${units}`, `Subtotal: ${fmt(sub)}`, ...(off ? [`Discount −15%: −${fmt(off)}`] : []), `TOTAL: ${fmt(total)}`].join('\n');
+    const { units, sub, off, total, kind } = calc();
+    const T = window.YVT || (x => x);
+    return [T('YŌKAI VEIL — ORDER'), '',
+      ...items.map((i, n) => `${n + 1}. ${i.name} — ${T('size')} ${i.size} × ${i.qty} = ${fmt(i.price * i.qty)}`), '',
+      `${T('Items')}: ${units}`, `${T('Subtotal')}: ${fmt(sub)}`, ...(off ? [`${kind === 'promo' ? T('PROMO') + ' ' + promoCode : kind === 'both' ? T('Discounts') : T('Discount') + ' −15%'}: −${fmt(off)}`] : []), `${T('TOTAL')}: ${fmt(total)}`].join('\n');
   }
   async function send(kind) {
     const txt = orderText(); let ok = false;
@@ -122,9 +145,18 @@
     if (q) { const it = items[+q.dataset.k]; if (!it) return; it.qty += +q.dataset.q; if (it.qty < 1) return remove(+q.dataset.k); it.qty = Math.min(MAX_QTY, it.qty); save(); render(); return; }
     if (t.closest('#cdUndo') && lastRemoved) { items.splice(lastRemoved.k, 0, lastRemoved.it); lastRemoved = null; save(); render(); $('#cdToast').classList.remove('on'); return; }
     if (t.closest('#cdOrder')) return send('tg');
-    if (t.closest('#cdWa')) return send('wa');
-    if (t.closest('#cdClear')) { if (confirm('Remove everything from the cart?')) { items = []; save(); render(); } }
+    if (t.closest('#cdCheckout')) { if (window.YVCheckout) { close(); window.YVCheckout.open(); } return; }
+    if (t.closest('#cdClear')) { if (confirm((window.YVT||(x=>x))('Remove everything from the cart?'))) { items = []; save(); render(); } }
   });
+
+  dr.addEventListener('submit', e => {
+    if (!e.target.closest('#cdPromoForm')) return; e.preventDefault();
+    const v = ($('#cdCode').value || '').trim().toUpperCase(); if (!v) return;
+    if (PROMOS[v]) { promoCode = v; promoMsg = 'PROMO CODE APPLIED.'; try { localStorage.setItem('yv_promo', v); } catch (x) {} }
+    else promoMsg = 'THIS CODE DOES NOT EXIST.';
+    render();
+  });
+  dr.addEventListener('click', e => { if (e.target.closest('#cdPromoX')) { promoCode = ''; promoMsg = ''; try { localStorage.removeItem('yv_promo'); } catch (x) {} render(); } });
 
   let lastFocus = null;
   function open() { lastFocus = document.activeElement; render(); dr.classList.add('on'); dr.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden'; setTimeout(() => $('.cdr-x', dr).focus(), 60); }
@@ -145,6 +177,9 @@
   }
   addEventListener('storage', e => { if (e.key === KEY) { try { items = JSON.parse(e.newValue || '[]'); } catch (x) { items = []; } render(); } });
 
-  window.YVCart = { add, open, close };
+  window.YVCart = { add, open, close,
+    snapshot: () => Object.assign({ items: items.map(i => Object.assign({}, i)), promoCode }, calc()),
+    clear: () => { items = []; promoCode = ''; promoMsg = ''; try { localStorage.removeItem('yv_promo'); } catch (e) {} save(); render(); },
+    fmt };
   render();
 })();

@@ -1,0 +1,2 @@
+# Shows 404.html for missing pages (Apache / Hostinger)
+ErrorDocument 404 /404.html

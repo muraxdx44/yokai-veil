@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/checkout.css">
 </head>
 <body>
 
@@ -133,6 +134,21 @@
   </div>
 </section>
 
+<!-- ───────── NEXT DROP — countdown ───────── -->
+<section id="nextdrop" class="nd">
+  <div class="nd-top"><small>[ NEXT DROP ]</small><small id="ndDate">—</small></div>
+  <h2 class="nd-title rv" id="ndTitle">DROP 02</h2>
+  <div class="nd-clock rv" id="ndClock" aria-live="off">
+    <div><b data-u="d">00</b><small>DAYS</small></div><div><b data-u="h">00</b><small>HOURS</small></div><div><b data-u="m">00</b><small>MIN</small></div><div><b data-u="s">00</b><small>SEC</small></div>
+  </div>
+  <div class="nd-bot">
+    <p class="nd-note" id="ndNote"></p>
+    <div class="nd-red" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button type="button" class="btn nd-btn" id="ndNotify">NOTIFY ME</button>
+    <a class="btn nd-live" id="ndLive" href="shop.html" hidden>ENTER THE SHOP</a>
+  </div>
+</section>
+
 <!-- ───────── 05 OUTRO ───────── -->
 <section id="index" class="index">
   <div class="rows">
@@ -159,10 +175,14 @@
 </footer>
 
 <script src="js/links.js"></script>
+<script src="js/lang-ru.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 <script src="js/tar.js"></script>
 <script src="js/cart.js"></script>
+<script src="js/checkout.js"></script>
 
+<script src="js/drop.js"></script>
 <script src="js/glitch.js"></script>
 </body>
 </html>

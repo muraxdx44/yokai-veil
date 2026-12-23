@@ -51,7 +51,7 @@
       if (k < 1) requestAnimationFrame(tick);
     })(performance.now());
   });
-  const line = 'NOTHING HERE IS FOR SALE. EVERYTHING HERE IS STILL WORN BY SOMEONE.';
+  const line = (window.YVT||(x=>x))('NOTHING HERE IS FOR SALE. EVERYTHING HERE IS STILL WORN BY SOMEONE.');
   const ty = $('#type');
   if (reduce) ty.firstChild || (ty.textContent = line);
   else { let i = 0; setTimeout(function s() { ty.textContent = line.slice(0, ++i); if (i < line.length) setTimeout(s, 28 + Math.random() * 50); }, 900); }

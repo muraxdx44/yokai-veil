@@ -127,3 +127,13 @@ window.PRODUCT_INFO = {
   zip:         { sizes: ['XS','S','M','L','XL'], table: 'top',  material: '100% cotton fleece, 420 gsm, metal zip', fit: 'Oversized, long sleeve', care: ['Zip up before washing','Wash cold, inside out, 30°C','Do not tumble dry','Do not bleach'] },
   bombers:     { sizes: ['XS','S','M','L','XL'], table: 'top',  material: 'Nylon shell, quilted lining, ribbed cuffs', fit: 'Cropped, boxy', care: ['Dry clean or hand wash cold','Do not bleach','Hang dry','Do not iron'] }
 };
+
+/* ─────────────────────────────────────────────────────────────
+   STOCK — what is sold out (SAMPLE data, edit freely)
+     soldOut: true        → the whole piece is gone (card says SOLD OUT, button becomes NOTIFY ME)
+     sold: ['XS','S']     → only these sizes are gone (they get crossed out in the pop-up)
+   ───────────────────────────────────────────────────────────── */
+window.CATALOG.men.hoodies[2].sold = ['XS', 'S'];
+window.CATALOG.men.pants[1].soldOut = true;
+window.CATALOG.women.footwear[0].sold = ['36', '37', '38'];
+window.CATALOG.men.bombers[3].soldOut = true;
